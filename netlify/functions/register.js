@@ -1,4 +1,4 @@
-const { getStore } = require('@netlify/blobs')
+const { neon } = require('@neondatabase/serverless')
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -22,21 +22,29 @@ exports.handler = async (event) => {
     }
   }
 
-  const registration = {
-    id: Date.now(),
-    name,
-    phone,
-    email,
-    ticketType,
-    date: new Date().toISOString(),
-  }
+  const sql = neon(process.env.DATABASE_URL)
 
-  const store = getStore('registrations')
-  await store.setJSON(registration.id.toString(), registration)
+  // Create table if it doesn't exist yet
+  await sql`
+    CREATE TABLE IF NOT EXISTS registrations (
+      id        BIGSERIAL PRIMARY KEY,
+      name      TEXT NOT NULL,
+      phone     TEXT NOT NULL,
+      email     TEXT NOT NULL,
+      tickets   TEXT NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    )
+  `
+
+  const [row] = await sql`
+    INSERT INTO registrations (name, phone, email, tickets)
+    VALUES (${name}, ${phone}, ${email}, ${ticketType})
+    RETURNING *
+  `
 
   return {
     statusCode: 201,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: 'Registration successful', registration }),
+    body: JSON.stringify({ message: 'Registration successful', registration: row }),
   }
 }
