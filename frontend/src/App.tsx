@@ -55,7 +55,7 @@ export default function App() {
     ].filter(Boolean).join(', ')
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL ?? ''}/api/register`, {
+      const res = await fetch('/.netlify/functions/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
