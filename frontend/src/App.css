@@ -1,0 +1,473 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0c0a;
+  --card-bg: #1c1610;
+  --card-border: #3a2e1e;
+  --text: #f0e8d8;
+  --text-muted: #a08060;
+  --accent: #c8722a;
+  --accent-hover: #e08030;
+  --accent-light: rgba(200, 114, 42, 0.15);
+  --venmo-blue: #008cff;
+  --cashapp-green: #00d64f;
+  --success: #3aaa5c;
+  --error: #e05050;
+  font-family: 'Georgia', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Page Layout ── */
+.page {
+  max-width: 540px;
+  margin: 0 auto;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Hero Banner ── */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.1) 0%,
+    rgba(10,6,2,0.5) 55%,
+    rgba(10,6,2,0.95) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  gap: 10px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 13px;
+  color: #f0e8d8;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* ── Info Grid ── */
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.info-value a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.info-value a:hover {
+  text-decoration: underline;
+}
+
+/* ── Ticket Selection ── */
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.ticket-row:last-of-type { border-bottom: none; }
+
+.ticket-type {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ticket-price {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.qty-control button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.qty-control button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.qty-control span {
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* ── Order Summary ── */
+.order-summary {
+  background: var(--accent-light);
+  border: 1px solid rgba(200,114,42,0.3);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  border-top: 1px solid rgba(200,114,42,0.3);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+/* ── Payment ── */
+.pay-instructions {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.payment-options {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pay-method {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+}
+
+.pay-logo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  padding: 5px 14px;
+  border-radius: 6px;
+}
+
+.venmo-logo {
+  background: var(--venmo-blue);
+  color: #fff;
+}
+
+.cashapp-logo {
+  background: var(--cashapp-green);
+  color: #000;
+}
+
+.qr-placeholder {
+  width: 110px;
+  height: 110px;
+  background: rgba(255,255,255,0.04);
+  border: 2px dashed var(--card-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.pay-handle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: monospace;
+}
+
+.pay-divider {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  flex-shrink: 0;
+}
+
+/* ── Form ── */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reg-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reg-form input {
+  padding: 13px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.reg-form input::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+.reg-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.07);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Error ── */
+.error {
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Flyer Section ── */
+.flyer-section {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.flyer-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.flyer-img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid var(--card-border);
+}
+
+/* ── Confirmation ── */
+.confirmation-screen {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 14px;
+}
+
+.confirm-icon {
+  font-size: 64px;
+  color: var(--success);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.confirmation-screen h2 {
+  font-size: 28px;
+  color: var(--text);
+}
+
+.confirmation-screen p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.confirmation-screen .sub {
+  font-size: 14px;
+}
+
+.confirmation-screen a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── Footer ── */
+.page-footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.page-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
